@@ -1,0 +1,534 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Brand tokens ── */
+:root {
+  --bg:        oklch(0.07 0.02 215);
+  --surface:   oklch(0.11 0.025 215);
+  --surface2:  oklch(0.15 0.025 215);
+  --border:    oklch(0.22 0.03 210);
+  --cyan:      oklch(0.78 0.19 195);
+  --cyan-dim:  oklch(0.55 0.14 195);
+  --cyan-glow: oklch(0.88 0.14 195);
+  --white:     oklch(0.96 0.005 215);
+  --muted:     oklch(0.52 0.02 215);
+  --green:     oklch(0.72 0.18 145);
+  --amber:     oklch(0.80 0.16 75);
+  --red:       oklch(0.55 0.22 25);
+
+  /* Custom easing curves — Emil Kowalski */
+  --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-sans), 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: oklch(0.78 0.19 195 / 0.3); }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── Typography ── */
+.font-display {
+  font-family: var(--font-mono), 'Space Mono', monospace;
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.font-h1 {
+  font-family: var(--font-mono), 'Space Mono', monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.font-h2 {
+  font-family: var(--font-sans), 'Space Grotesk', sans-serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.font-h3 {
+  font-family: var(--font-sans), 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.font-label {
+  font-family: var(--font-mono), 'Space Mono', monospace;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.font-code {
+  font-family: var(--font-code), 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: var(--cyan);
+  color: #050c14;
+  font-family: var(--font-sans), 'Space Grotesk', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  /* Emil: specify exact properties, never transition: all */
+  transition: background 180ms var(--ease-out),
+              box-shadow 180ms var(--ease-out),
+              transform 160ms var(--ease-out);
+  white-space: nowrap;
+}
+
+/* Emil: gate hover behind pointer device check */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background: oklch(0.85 0.16 195);
+    box-shadow: 0 0 0 4px oklch(0.78 0.19 195 / 0.2),
+                0 2px 16px oklch(0.78 0.19 195 / 0.3);
+    transform: translateY(-1px);
+  }
+}
+
+/* Emil: :active scale gives instant press feedback */
+.btn-primary:active {
+  transform: scale(0.97);
+  transition: transform 100ms var(--ease-out);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: transparent;
+  color: oklch(0.75 0.02 215);
+  font-family: var(--font-sans), 'Space Grotesk', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+  border: 1px solid oklch(0.30 0.03 215);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 180ms var(--ease-out),
+              border-color 180ms var(--ease-out),
+              background 180ms var(--ease-out),
+              transform 160ms var(--ease-out);
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover {
+    background: oklch(0.78 0.19 195 / 0.08);
+    color: var(--cyan);
+    border-color: oklch(0.78 0.19 195 / 0.6);
+    transform: translateY(-1px);
+  }
+}
+
+.btn-ghost:active {
+  transform: scale(0.97);
+  transition: transform 100ms var(--ease-out);
+}
+
+.btn-sm {
+  padding: 7px 18px;
+  font-size: 0.75rem;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+  /* Emil: specific properties, not all */
+  transition: background 220ms var(--ease-out),
+              border-color 220ms var(--ease-out),
+              box-shadow 220ms var(--ease-out),
+              transform 220ms var(--ease-out);
+}
+
+/* Top accent line — only on hover */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--cyan);
+  opacity: 0;
+  /* Emil: specific + fast */
+  transition: opacity 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    background: var(--surface2);
+    border-color: var(--cyan-dim);
+    box-shadow: 0 0 32px oklch(0.78 0.19 195 / 0.07);
+    transform: translateY(-2px);
+  }
+
+  .card:hover::before {
+    opacity: 0.6;
+  }
+}
+
+/* ── Terminal / Code block ── */
+.terminal {
+  background: oklch(0.06 0.02 215);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 20px;
+  font-family: var(--font-code), 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.terminal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* ── Layout ── */
+.section { padding: 96px 0; }
+.section-sm { padding: 64px 0; }
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 640px) { .container { padding: 0 32px; } }
+@media (min-width: 1024px) { .container { padding: 0 48px; } }
+
+/* ── Section label ── */
+.section-label {
+  font-family: var(--font-mono), 'Space Mono', monospace;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cyan-dim);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  max-width: 48px;
+  height: 1px;
+  background: var(--cyan-dim);
+  opacity: 0.5;
+}
+
+/* ── Background grid ── */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(oklch(0.78 0.19 195 / 0.04) 0.5px, transparent 0.5px),
+    linear-gradient(90deg, oklch(0.78 0.19 195 / 0.04) 0.5px, transparent 0.5px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 30%, var(--border) 70%, transparent);
+}
+
+/* ── Nav links ── */
+.nav-link {
+  font-family: var(--font-mono), 'Space Mono', monospace;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  /* Emil: specific transition */
+  transition: color 150ms var(--ease-out);
+  padding: 4px 0;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--cyan);
+  /* Emil: ease-out — starts fast */
+  transition: width 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover { color: var(--white); }
+  .nav-link:hover::after { width: 100%; }
+}
+
+.nav-link.active { color: var(--white); }
+.nav-link.active::after { width: 100%; }
+
+/* ── Cursor blink ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+  color: var(--cyan);
+}
+
+/* ════════════════════════
+   ENTRY ANIMATIONS
+   Emil: start from scale(0.95) + opacity 0
+   Nothing appears from nothing.
+════════════════════════ */
+
+/* Hero stagger — elements animate on first paint */
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-item {
+  opacity: 0;
+  animation: heroIn 500ms var(--ease-out) forwards;
+}
+
+.hero-item-0 { animation-delay: 0ms; }
+.hero-item-1 { animation-delay: 80ms; }
+.hero-item-2 { animation-delay: 160ms; }
+.hero-item-3 { animation-delay: 240ms; }
+.hero-item-4 { animation-delay: 320ms; }
+.hero-item-5 { animation-delay: 400ms; }
+.hero-item-terminal { animation-delay: 180ms; }
+
+/* Scroll-reveal — controlled by AnimateIn component */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+}
+
+.reveal-visible {
+  animation: revealUp 450ms var(--ease-out) forwards;
+}
+
+/* Stagger for card grids */
+.stagger-1 { animation-delay: 0ms; }
+.stagger-2 { animation-delay: 60ms; }
+.stagger-3 { animation-delay: 120ms; }
+.stagger-4 { animation-delay: 180ms; }
+.stagger-5 { animation-delay: 240ms; }
+.stagger-6 { animation-delay: 300ms; }
+
+/* ── Marquee / ticker ── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Glow orb pulse ── */
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.07; transform: scale(1); }
+  50%       { opacity: 0.13; transform: scale(1.08); }
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: glowPulse 6s ease-in-out infinite;
+}
+
+/* ── Score ring progress ── */
+.score-ring-progress {
+  transition: stroke-dasharray 1.2s var(--ease-out);
+}
+
+/* ── Spotlight border card ──
+   Mouse-tracking radial gradient border.
+   --sx / --sy set by SpotlightCard.tsx.
+── */
+.spotlight-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  transition: background 220ms var(--ease-out),
+              border-color 220ms var(--ease-out),
+              box-shadow 220ms var(--ease-out),
+              transform 220ms var(--ease-out);
+  /* default off-screen */
+  --sx: -9999px;
+  --sy: -9999px;
+}
+
+/* Replaces .card::before for spotlight version */
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    300px circle at var(--sx) var(--sy),
+    oklch(0.78 0.19 195 / 0.10),
+    transparent 65%
+  );
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+
+/* Top accent line appears on hover */
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--cyan);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover {
+    background: var(--surface2);
+    border-color: oklch(0.78 0.19 195 / 0.35);
+    box-shadow: 0 0 40px oklch(0.78 0.19 195 / 0.06);
+    transform: translateY(-2px);
+  }
+
+  .spotlight-card:hover::before { opacity: 1; }
+  .spotlight-card:hover::after  { opacity: 0.5; }
+}
+
+/* Ensure card children sit above the spotlight gradient */
+.spotlight-card > * { position: relative; z-index: 1; }
+
+/* ── Tab button ── */
+.tab-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-mono), 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 6px 14px;
+  border-radius: 2px;
+  transition: color 150ms var(--ease-out), background 150ms var(--ease-out);
+  white-space: nowrap;
+}
+
+.tab-btn:hover { color: var(--white); }
+
+.tab-btn[data-active='true'] {
+  background: oklch(0.78 0.19 195 / 0.12);
+  color: var(--cyan);
+}
+
+/* ── prefers-reduced-motion ──
+   Emil: reduce means fewer + gentler, not zero.
+   Keep opacity transitions; kill movement.
+── */
+@media (prefers-reduced-motion: reduce) {
+  .hero-item,
+  .reveal-hidden,
+  .reveal-visible {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn-primary,
+  .btn-ghost,
+  .card,
+  .nav-link,
+  .nav-link::after {
+    transition-duration: 0ms;
+  }
+
+  html { scroll-behavior: auto; }
+}
