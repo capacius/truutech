@@ -8,15 +8,9 @@ export const metadata: Metadata = {
 
 const SOCIALS = [
   {
-    label: 'GitHub',
-    handle: '@truu-tech',
-    href: 'https://github.com',
-    icon: <GithubIcon />,
-  },
-  {
     label: 'LinkedIn',
     handle: 'Caspar Truu',
-    href: 'https://linkedin.com',
+    href: 'https://www.linkedin.com/in/caspar-truu-3a6276b2/',
     icon: <LinkedInIcon />,
   },
 ]
@@ -57,7 +51,7 @@ export default function ContactPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {/* Email card */}
               <a
-                href="mailto:hello@truutech.co.za"
+                href="mailto:info@truutech.ee"
                 style={{ textDecoration: 'none' }}
                 className="card"
               >
@@ -99,7 +93,7 @@ export default function ContactPage() {
                         fontWeight: 700,
                       }}
                     >
-                      hello@truutech.co.za
+                      info@truutech.ee
                     </div>
                   </div>
                   <div style={{ marginLeft: 'auto', color: 'var(--cyan)' }}>
@@ -160,51 +154,143 @@ export default function ContactPage() {
               ))}
             </div>
 
-            {/* Right: what to expect + availability */}
-            <div>
-              <div className="terminal">
-                <div className="terminal-header">
-                  <span className="terminal-dot" style={{ background: 'oklch(0.55 0.22 25)' }} />
-                  <span className="terminal-dot" style={{ background: 'oklch(0.80 0.16 75)' }} />
-                  <span className="terminal-dot" style={{ background: 'oklch(0.72 0.18 145)' }} />
-                  <span style={{ marginLeft: '8px', fontSize: '10px', color: 'var(--muted)' }}>
-                    contact-info.md
-                  </span>
+            {/* Right: what to expect */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              {/* Info card */}
+              <div
+                style={{
+                  background: 'var(--surface)',
+                  border: '1px solid var(--border)',
+                  borderRadius: '4px',
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  style={{
+                    padding: '16px 24px',
+                    borderBottom: '1px solid var(--border)',
+                    fontFamily: 'var(--font-mono), monospace',
+                    fontSize: '9px',
+                    fontWeight: 700,
+                    letterSpacing: '0.15em',
+                    textTransform: 'uppercase',
+                    color: 'var(--cyan-dim)',
+                  }}
+                >
+                  What to expect
                 </div>
-                <div style={{ fontFamily: 'var(--font-code), monospace', fontSize: '12px', lineHeight: 2, color: 'var(--muted)' }}>
-                  <div><span style={{ color: 'var(--cyan)' }}>$</span> cat contact-info.md</div>
-                  <div style={{ marginTop: '8px' }}>
-                    <span style={{ color: 'var(--cyan-dim)' }}># </span>
-                    <span style={{ color: 'var(--white)' }}>What to expect</span>
-                  </div>
-                  <div><span style={{ color: 'var(--cyan-dim)' }}>response_time:</span> &lt; 1 business day</div>
-                  <div><span style={{ color: 'var(--cyan-dim)' }}>availability:</span> evenings and weekends</div>
-                  <div><span style={{ color: 'var(--cyan-dim)' }}>timezone:</span> SAST (UTC+2)</div>
-                  <div><span style={{ color: 'var(--cyan-dim)' }}>languages:</span> English, Afrikaans</div>
-                  <div style={{ marginTop: '8px' }}>
-                    <span style={{ color: 'var(--cyan-dim)' }}># </span>
-                    <span style={{ color: 'var(--white)' }}>What to include</span>
-                  </div>
-                  <div>- What your business does</div>
-                  <div>- Which service interests you</div>
-                  <div>- Your timeline and budget range</div>
-                  <div style={{ marginTop: '8px', color: 'var(--green)' }}>✓ Currently taking new clients</div>
-                  <span className="cursor-blink">▋</span>
+                <div style={{ padding: '0 24px' }}>
+                  {[
+                    { label: 'Response time', value: '< 1 business day' },
+                    { label: 'Availability', value: 'Evenings & weekends' },
+                    { label: 'Timezone', value: 'EET (UTC+2)' },
+                    { label: 'Languages', value: 'Estonian, English' },
+                  ].map(({ label, value }, i, arr) => (
+                    <div
+                      key={label}
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        padding: '14px 0',
+                        borderBottom: i < arr.length - 1 ? '1px solid var(--border)' : 'none',
+                        gap: '16px',
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-mono), monospace',
+                          fontSize: '11px',
+                          color: 'var(--muted)',
+                        }}
+                      >
+                        {label}
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-sans), sans-serif',
+                          fontSize: '13px',
+                          color: 'var(--white)',
+                          fontWeight: 500,
+                          textAlign: 'right',
+                        }}
+                      >
+                        {value}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              <div style={{ marginTop: '24px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <p
+              {/* What to include */}
+              <div
+                style={{
+                  background: 'var(--surface)',
+                  border: '1px solid var(--border)',
+                  borderRadius: '4px',
+                  overflow: 'hidden',
+                }}
+              >
+                <div
                   style={{
-                    fontFamily: 'var(--font-code), monospace',
-                    fontSize: '10px',
-                    color: 'var(--muted)',
-                    letterSpacing: '0.08em',
+                    padding: '16px 24px',
+                    borderBottom: '1px solid var(--border)',
+                    fontFamily: 'var(--font-mono), monospace',
+                    fontSize: '9px',
+                    fontWeight: 700,
+                    letterSpacing: '0.15em',
                     textTransform: 'uppercase',
-                    marginBottom: '4px',
+                    color: 'var(--cyan-dim)',
                   }}
                 >
-                  Services
+                  What to include
+                </div>
+                <div style={{ padding: '16px 24px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  {[
+                    'What your business does',
+                    'Which service interests you',
+                    'Your timeline and budget range',
+                  ].map((item) => (
+                    <div key={item} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+                      <span style={{ color: 'var(--cyan-dim)', flexShrink: 0, fontSize: '12px' }}>→</span>
+                      <span style={{ fontFamily: 'var(--font-sans), sans-serif', fontSize: '13px', color: 'var(--muted)' }}>
+                        {item}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Status */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  padding: '14px 20px',
+                  background: 'oklch(0.72 0.18 145 / 0.07)',
+                  border: '1px solid oklch(0.72 0.18 145 / 0.2)',
+                  borderRadius: '4px',
+                }}
+              >
+                <span
+                  style={{
+                    width: '7px',
+                    height: '7px',
+                    borderRadius: '50%',
+                    background: 'var(--green)',
+                    flexShrink: 0,
+                  }}
+                />
+                <span style={{ fontFamily: 'var(--font-sans), sans-serif', fontSize: '13px', color: 'var(--white)', fontWeight: 500 }}>
+                  Currently taking new clients
+                </span>
+              </div>
+
+              {/* Services */}
+              <div>
+                <p style={{ fontFamily: 'var(--font-mono), monospace', fontSize: '9px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '10px' }}>
+                  Services offered
                 </p>
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                   <Badge variant="cyan">Website Upgrades</Badge>
@@ -237,13 +323,6 @@ function EmailIcon() {
   )
 }
 
-function GithubIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
 
 function LinkedInIcon() {
   return (

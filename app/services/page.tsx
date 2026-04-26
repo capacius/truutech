@@ -24,14 +24,6 @@ const SERVICES = [
       'Delivered in days, not months',
       'Content management ready (no dev needed to update)',
     ],
-    terminal: [
-      '$ truu upgrade --analyze',
-      '  → Current score: 34/100',
-      '  → Issues: 12 critical, 8 minor',
-      '  → Generating redesign...',
-      '✓ New score: 97/100',
-      '✓ Mobile-ready, SEO optimised',
-    ],
   },
   {
     tag: 'Scan',
@@ -45,16 +37,8 @@ const SERVICES = [
       'Security gap identification',
       'Software and firmware review',
       'Data handling and backup assessment',
-      'Plain-English report — no jargon',
+      'English or Estonian report — no jargon',
       'Prioritised action plan with cost estimates',
-    ],
-    terminal: [
-      '$ truu audit --full',
-      '  → Scanning 24 devices...',
-      '⚠ Outdated firmware: 3 devices',
-      '⚠ Open ports: 2 critical',
-      '✓ Report generated',
-      '✓ 12-point action plan ready',
     ],
   },
   {
@@ -71,14 +55,6 @@ const SERVICES = [
       'CRM and spreadsheet integrations',
       'Slack, Teams, and WhatsApp bots',
       'Ongoing monitoring and support',
-    ],
-    terminal: [
-      '$ truu automate --map-workflows',
-      '  → 8 manual tasks identified',
-      '  → Building automation...',
-      '✓ Booking flow automated',
-      '✓ Invoice triggers active',
-      '✓ 14 hrs/week reclaimed',
     ],
   },
 ]
@@ -162,40 +138,9 @@ export default function ServicesPage() {
                   </Link>
                 </div>
 
-                {/* Terminal */}
+                {/* Result panel */}
                 <div style={{ order: i % 2 === 1 ? 1 : 2 }}>
-                  <div className="terminal">
-                    <div className="terminal-header">
-                      <span className="terminal-dot" style={{ background: 'oklch(0.55 0.22 25)' }} />
-                      <span className="terminal-dot" style={{ background: 'oklch(0.80 0.16 75)' }} />
-                      <span className="terminal-dot" style={{ background: 'oklch(0.72 0.18 145)' }} />
-                      <span style={{ marginLeft: '8px', fontSize: '10px', color: 'var(--muted)' }}>
-                        truu-cli
-                      </span>
-                    </div>
-                    {s.terminal.map((line, j) => {
-                      const isCmd = line.startsWith('$')
-                      const isSuccess = line.startsWith('✓')
-                      const isWarn = line.startsWith('⚠')
-                      return (
-                        <div
-                          key={j}
-                          style={{
-                            color: isCmd
-                              ? 'var(--white)'
-                              : isSuccess
-                              ? 'var(--green)'
-                              : isWarn
-                              ? 'var(--amber)'
-                              : 'var(--muted)',
-                          }}
-                        >
-                          {line}
-                        </div>
-                      )
-                    })}
-                    <span className="cursor-blink">▋</span>
-                  </div>
+                  <ServicePanel index={i} service={s} />
                 </div>
               </div>
             </div>
@@ -221,6 +166,138 @@ export default function ServicesPage() {
         </div>
       </section>
     </>
+  )
+}
+
+function ServicePanel({ index, service }: { index: number; service: typeof SERVICES[0] }) {
+  const panels = [
+    // Website Upgrades — score comparison
+    <div key="web" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <PanelLabel>Performance Score</PanelLabel>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: '16px', alignItems: 'center' }}>
+        <ScoreBlock value="34" label="Before" dim />
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 10h12M12 5l5 5-5 5" stroke="var(--cyan-dim)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <ScoreBlock value="97" label="After" />
+      </div>
+      <div style={{ height: '1px', background: 'var(--border)' }} />
+      <ResultRow icon="ok" text="12 issues resolved" />
+      <ResultRow icon="ok" text="Mobile-first layout" />
+      <ResultRow icon="ok" text="SEO fundamentals built in" />
+    </div>,
+
+    // IT Audit — scan results
+    <div key="audit" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <PanelLabel>Infrastructure Scan</PanelLabel>
+      <div style={{
+        fontFamily: 'var(--font-mono), monospace',
+        fontSize: '28px',
+        fontWeight: 700,
+        color: 'var(--white)',
+        letterSpacing: '-0.03em',
+        lineHeight: 1,
+      }}>
+        24 <span style={{ fontSize: '13px', color: 'var(--muted)', fontWeight: 400, letterSpacing: 0 }}>devices reviewed</span>
+      </div>
+      <div style={{ height: '1px', background: 'var(--border)' }} />
+      <ResultRow icon="warn" text="3 firmware alerts" />
+      <ResultRow icon="warn" text="2 open ports flagged" />
+      <ResultRow icon="ok" text="Plain-English report ready" />
+      <ResultRow icon="ok" text="12-point action plan" />
+    </div>,
+
+    // Automation — time recovered
+    <div key="auto" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <PanelLabel>Time Recovered</PanelLabel>
+      <div style={{
+        fontFamily: 'var(--font-mono), monospace',
+        fontSize: '28px',
+        fontWeight: 700,
+        color: 'var(--cyan)',
+        letterSpacing: '-0.03em',
+        lineHeight: 1,
+      }}>
+        14 hrs<span style={{ fontSize: '13px', color: 'var(--muted)', fontWeight: 400, letterSpacing: 0 }}> / week</span>
+      </div>
+      <div style={{ height: '1px', background: 'var(--border)' }} />
+      <ResultRow icon="ok" text="Booking flow automated" />
+      <ResultRow icon="ok" text="Invoice triggers active" />
+      <ResultRow icon="ok" text="CRM integrations running" />
+      <ResultRow icon="ok" text="8 manual tasks eliminated" />
+    </div>,
+  ]
+
+  return (
+    <div
+      style={{
+        background: 'var(--surface)',
+        border: '1px solid var(--border)',
+        borderRadius: '4px',
+        padding: '28px',
+      }}
+    >
+      {panels[index]}
+    </div>
+  )
+}
+
+function PanelLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <div style={{
+      fontFamily: 'var(--font-mono), monospace',
+      fontSize: '9px',
+      fontWeight: 700,
+      letterSpacing: '0.15em',
+      textTransform: 'uppercase',
+      color: 'var(--cyan-dim)',
+    }}>
+      {children}
+    </div>
+  )
+}
+
+function ScoreBlock({ value, label, dim }: { value: string; label: string; dim?: boolean }) {
+  return (
+    <div style={{ textAlign: 'center' }}>
+      <div style={{
+        fontFamily: 'var(--font-mono), monospace',
+        fontSize: '36px',
+        fontWeight: 700,
+        color: dim ? 'var(--muted)' : 'var(--white)',
+        letterSpacing: '-0.03em',
+        lineHeight: 1,
+        marginBottom: '4px',
+      }}>
+        {value}
+      </div>
+      <div style={{
+        fontFamily: 'var(--font-mono), monospace',
+        fontSize: '9px',
+        fontWeight: 700,
+        letterSpacing: '0.1em',
+        textTransform: 'uppercase',
+        color: 'var(--muted)',
+      }}>
+        {label}
+      </div>
+    </div>
+  )
+}
+
+function ResultRow({ icon, text }: { icon: 'ok' | 'warn'; text: string }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px' }}>
+      <span style={{
+        color: icon === 'ok' ? 'var(--green)' : 'var(--amber)',
+        fontFamily: 'var(--font-mono), monospace',
+        fontSize: '11px',
+        flexShrink: 0,
+      }}>
+        {icon === 'ok' ? '✓' : '⚠'}
+      </span>
+      <span style={{ color: 'var(--muted)' }}>{text}</span>
+    </div>
   )
 }
 

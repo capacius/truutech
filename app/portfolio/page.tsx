@@ -30,36 +30,6 @@ const PROJECTS = [
     outcomeVariant: 'cyan' as const,
     placeholder: false,
   },
-  {
-    title: "Joe's Plumbing — Website Overhaul",
-    client: 'Local SMB · Placeholder',
-    description:
-      'AI-assisted full redesign and rebuild. Old WordPress site swapped for a fast Next.js build. Performance up from 34 to 97/100. Mobile-first, SEO-optimised, live in 5 days.',
-    tags: ['Next.js', 'AI Design', 'SEO', 'Mobile'],
-    outcome: 'Example',
-    outcomeVariant: 'muted' as const,
-    placeholder: true,
-  },
-  {
-    title: 'Bright Spark Electrical — Brand + Site',
-    client: 'Local SMB · Placeholder',
-    description:
-      'Brand identity and website from scratch for a solo electrician. Single-page site with quote request form and Google Maps integration. Ranked page 1 for local search in 6 weeks.',
-    tags: ['Branding', 'Next.js', 'Local SEO'],
-    outcome: 'Example',
-    outcomeVariant: 'muted' as const,
-    placeholder: true,
-  },
-  {
-    title: 'Coastal Coffee — IT + Automation',
-    client: 'Local SMB · Placeholder',
-    description:
-      'Combined IT audit and workflow automation for a café chain. Secured POS network, automated stock alerts and supplier orders. Reduced manual admin by 60%.',
-    tags: ['IT Audit', 'Automation', 'POS'],
-    outcome: 'Example',
-    outcomeVariant: 'muted' as const,
-    placeholder: true,
-  },
 ]
 
 export default function PortfolioPage() {
@@ -75,7 +45,7 @@ export default function PortfolioPage() {
             <span style={{ color: 'var(--cyan)' }}>speaks for itself.</span>
           </h1>
           <p style={{ color: 'var(--muted)', fontSize: '15px', lineHeight: 1.7, maxWidth: '440px', marginBottom: '24px' }}>
-            Real projects at the top — example case studies below showing what's possible for local businesses.
+            Live work only. More projects on the way.
           </p>
           <div
             style={{

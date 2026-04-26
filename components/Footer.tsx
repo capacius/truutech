@@ -34,7 +34,7 @@ export function Footer() {
                 lineHeight: 1.6,
               }}
             >
-              Terminal precision for local business. AI-powered websites, IT audits, and automation — built right.
+              Digital clarity for local businesses. AI-powered websites, IT audits, and automation — built right.
             </p>
           </div>
 

@@ -289,25 +289,144 @@ export default function HomePage() {
             className="lg:grid-cols-2"
           >
             <AnimateIn>
-              <div className="terminal" style={{ fontFamily: 'var(--font-code), monospace', fontSize: '12px', lineHeight: 2 }}>
-                <div className="terminal-header">
-                  <span className="terminal-dot" style={{ background: 'oklch(0.55 0.22 25)' }} />
-                  <span className="terminal-dot" style={{ background: 'oklch(0.80 0.16 75)' }} />
-                  <span className="terminal-dot" style={{ background: 'oklch(0.72 0.18 145)' }} />
-                  <span style={{ marginLeft: '8px', fontSize: '10px', color: 'var(--muted)' }}>about.md</span>
-                </div>
-                <div style={{ color: 'var(--muted)' }}>
-                  <div><span style={{ color: 'var(--cyan)' }}>$</span> cat about.md</div>
-                  <div style={{ marginTop: '8px' }}>
-                    <span style={{ color: 'var(--cyan-dim)' }}># </span>
-                    <span style={{ color: 'var(--white)' }}>Caspar Truu</span>
+              <div
+                style={{
+                  background: 'var(--surface)',
+                  border: '1px solid var(--border)',
+                  borderRadius: '4px',
+                  overflow: 'hidden',
+                }}
+              >
+                {/* Profile header */}
+                <div
+                  style={{
+                    padding: '24px',
+                    borderBottom: '1px solid var(--border)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '16px',
+                  }}
+                >
+                  <div
+                    style={{
+                      width: '44px',
+                      height: '44px',
+                      borderRadius: '50%',
+                      background: 'oklch(0.78 0.19 195 / 0.1)',
+                      border: '1px solid oklch(0.78 0.19 195 / 0.25)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                      fontFamily: 'var(--font-mono), monospace',
+                      fontSize: '15px',
+                      fontWeight: 700,
+                      color: 'var(--cyan)',
+                    }}
+                  >
+                    CT
                   </div>
-                  <div><span style={{ color: 'var(--cyan-dim)' }}>role:</span> Founder &amp; AI Engineer</div>
-                  <div><span style={{ color: 'var(--cyan-dim)' }}>bg:</span> Senior Systems Administrator</div>
-                  <div><span style={{ color: 'var(--cyan-dim)' }}>stack:</span> AI · Web · Infrastructure</div>
-                  <div><span style={{ color: 'var(--cyan-dim)' }}>focus:</span> Local SMBs</div>
-                  <div><span style={{ color: 'var(--cyan-dim)' }}>company:</span> Truu Tech (Estonia est.)</div>
-                  <div style={{ marginTop: '8px', color: 'var(--green)' }}>✓ open for projects</div>
+                  <div>
+                    <div
+                      style={{
+                        fontFamily: 'var(--font-sans), sans-serif',
+                        fontSize: '14px',
+                        fontWeight: 600,
+                        color: 'var(--white)',
+                        marginBottom: '2px',
+                      }}
+                    >
+                      Caspar Truu
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: 'var(--font-mono), monospace',
+                        fontSize: '10px',
+                        color: 'var(--cyan-dim)',
+                        letterSpacing: '0.05em',
+                      }}
+                    >
+                      Founder &amp; AI Engineer
+                    </div>
+                  </div>
+                </div>
+
+                {/* Details rows */}
+                <div style={{ padding: '0 24px' }}>
+                  {[
+                    { label: 'Background', value: 'Senior Systems Administrator' },
+                    { label: 'Stack', value: 'AI · Web · Infrastructure' },
+                    { label: 'Company', value: 'Truu Tech OÜ' },
+                    { label: 'Based in', value: 'Estonia' },
+                  ].map(({ label, value }, i, arr) => (
+                    <div
+                      key={label}
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        padding: '12px 0',
+                        borderBottom: i < arr.length - 1 ? '1px solid var(--border)' : 'none',
+                        gap: '16px',
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-mono), monospace',
+                          fontSize: '10px',
+                          color: 'var(--muted)',
+                          flexShrink: 0,
+                        }}
+                      >
+                        {label}
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-sans), sans-serif',
+                          fontSize: '12px',
+                          color: 'var(--white)',
+                          textAlign: 'right',
+                        }}
+                      >
+                        {value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Status */}
+                <div
+                  style={{
+                    margin: '16px 24px 24px',
+                    padding: '10px 16px',
+                    background: 'oklch(0.72 0.18 145 / 0.07)',
+                    border: '1px solid oklch(0.72 0.18 145 / 0.2)',
+                    borderRadius: '3px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                  }}
+                >
+                  <span
+                    style={{
+                      width: '6px',
+                      height: '6px',
+                      borderRadius: '50%',
+                      background: 'var(--green)',
+                      flexShrink: 0,
+                    }}
+                  />
+                  <span
+                    style={{
+                      fontFamily: 'var(--font-mono), monospace',
+                      fontSize: '10px',
+                      fontWeight: 700,
+                      letterSpacing: '0.05em',
+                      color: 'var(--green)',
+                    }}
+                  >
+                    Open for projects
+                  </span>
                 </div>
               </div>
             </AnimateIn>
@@ -316,8 +435,8 @@ export default function HomePage() {
               <div>
                 <div className="section-label">About</div>
                 <h2 className="font-h1" style={{ marginBottom: '20px' }}>
-                  Systems thinking.<br />
-                  <span style={{ color: 'var(--cyan)' }}>Real results.</span>
+                  Senior expertise.<br />
+                  <span style={{ color: 'var(--cyan)' }}>Zero overhead.</span>
                 </h2>
                 <p style={{ color: 'var(--muted)', fontSize: '14px', lineHeight: 1.8, marginBottom: '16px' }}>
                   I'm a Senior Systems Administrator who builds AI-powered websites and automation tools on the side. I understand infrastructure, security, and code — which means I audit your IT, build your site, and automate your workflows without handing you off to a different team.
