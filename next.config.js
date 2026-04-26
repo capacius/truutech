@@ -2,7 +2,7 @@
 const nextConfig = {
   output: 'export',
   images: { unoptimized: true },
-  // basePath: '/truu-tech', // uncomment if hosting at github.io/truu-tech subdirectory
+  basePath: '/truutech',
   trailingSlash: true,
 }
 
